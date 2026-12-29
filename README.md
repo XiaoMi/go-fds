@@ -8,7 +8,7 @@ FDS Go SDK.
 
 So, I start up this project for a good sdk design. 
 
-:sparkles: :sparkles: :sparkles: **We got context support working, which make your concurrent program more fluent**
+:sparkles: :sparkles: :sparkles: **We got context support working, which makes your concurrent program more fluent**
 
 ## Install
 `go get -u github.com/XiaoMi/go-fds`
@@ -47,7 +47,7 @@ func main() {
 }
 ```
 
-For more sample, please look into `example` package
+For more samples, please look into `example` package
 
 ## Development
-To develop go-fds, you'd better to upgrade your go version to 1.13+.
+To develop go-fds, you'd better upgrade your go version to 1.13+.
