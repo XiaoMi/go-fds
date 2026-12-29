@@ -8,8 +8,8 @@ import (
 	"net/http"
 )
 
-// CreateBucketRequest if request of creating bucket
-// OrgID is option, if setted, bucket will be created under orgnization of orgid
+// CreateBucketRequest is request of creating bucket
+// OrgID is optional, if set, bucket will be created under organization of orgid
 type CreateBucketRequest struct {
 	BucketName string `param:"-" header:"-"`
 	StorageClassType StorageClass `param:"storageClass,omitempty" header:"-"`
@@ -46,7 +46,7 @@ func (client *Client) DoesBucketExist(bucketName string) (bool, error) {
 	return client.DoesBucketExitsWithContext(context.Background(), bucketName)
 }
 
-// DoesBucketExitsWithContext judge whether bucket exitst with context controlling
+// DoesBucketExitsWithContext judge whether bucket exists with context controlling
 func (client *Client) DoesBucketExitsWithContext(ctx context.Context, bucketName string) (bool, error) {
 	req := &clientRequest{
 		BucketName: bucketName,
@@ -297,7 +297,7 @@ type LifecycleRule struct {
 }
 
 // NewLifecycleRuleFromJSON is a shortcut for translating json string to LifecycleRule.
-// Becuase, constructing a LifecycleRule is too hard
+// Because, constructing a LifecycleRule is too hard
 func NewLifecycleRuleFromJSON(content []byte) (*LifecycleRule, error) {
 	result := &LifecycleRule{}
 	err := json.Unmarshal(content, result)
@@ -310,7 +310,7 @@ type LifecycleConfig struct {
 }
 
 // NewLifecycleConfigFromJSON is a shortcut for translating json string to LifecycleConfig.
-// Becuase, constructing a LifecycleConfig is too hard
+// Because, constructing a LifecycleConfig is too hard
 func NewLifecycleConfigFromJSON(content []byte) (*LifecycleConfig, error) {
 	result := &LifecycleConfig{}
 	err := json.Unmarshal(content, result)
@@ -443,12 +443,12 @@ func (client *Client) GetAccessLogWithContext(ctx context.Context, bucketName st
 	return result, err
 }
 
-// SetAccessLog sets acccess log
+// SetAccessLog sets access log
 func (client *Client) SetAccessLog(bucketName string, accessLog *AccessLog) error {
 	return client.SetAccessLogWithContext(context.Background(), bucketName, accessLog)
 }
 
-// SetAccessLogWithContext sets acccess log with context controlling
+// SetAccessLogWithContext sets access log with context controlling
 func (client *Client) SetAccessLogWithContext(ctx context.Context, bucketName string, accessLog *AccessLog) error {
 	data, err := json.Marshal(accessLog)
 	if err != nil {

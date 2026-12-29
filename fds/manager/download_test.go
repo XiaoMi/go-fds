@@ -30,7 +30,7 @@ func TestDownloader_DownloaderTaskConsumer(t *testing.T) {
 		log.Fatalln(err)
 	}
 	// 3. limiter
-	// intervel 200ms means 1s download 5 part = 80M
+	// interval 200ms means 1s download 5 part = 80M
 	// download 1024M should cost 12.8s
 	limiter := rate.NewLimiter(rate.Every(200*time.Millisecond), 1)
 	downloader.SetLimiter(limiter)

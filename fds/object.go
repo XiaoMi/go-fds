@@ -97,12 +97,12 @@ func (client *Client) PutObjectWithContext(ctx context.Context, request *PutObje
 	return result, nil
 }
 
-// DoesObjectExist judge wether object exists
+// DoesObjectExist judge whether object exists
 func (client *Client) DoesObjectExist(bucketName, objectName string) (bool, error) {
 	return client.DoesObjectExistWithContext(context.Background(), bucketName, objectName)
 }
 
-// DoesObjectExistWithContext judge wether object exists with context controlling
+// DoesObjectExistWithContext judge whether object exists with context controlling
 func (client *Client) DoesObjectExistWithContext(ctx context.Context, bucketName, objectName string) (bool, error) {
 	req := &clientRequest{
 		BucketName: bucketName,
@@ -734,12 +734,12 @@ type restoreObjectOption struct {
 	Restore string `param:"restore" header:"-"`
 }
 
-// RestoreObject restore object which is deleted if this object is avaliable
+// RestoreObject restore object which is deleted if this object is available
 func (client *Client) RestoreObject(bucketName, objectName string) error {
 	return client.RestoreObjectWithContext(context.Background(), bucketName, objectName)
 }
 
-// RestoreObjectWithContext restore object which is deleted if this object is avaliable with context controlling
+// RestoreObjectWithContext restore object which is deleted if this object is available with context controlling
 func (client *Client) RestoreObjectWithContext(ctx context.Context, bucketName, objectName string) error {
 	req := &clientRequest{
 		BucketName:         bucketName,
@@ -757,7 +757,7 @@ func (client *Client) RestoreObjectWithContext(ctx context.Context, bucketName, 
 	return err
 }
 
-// GenerateAbsoluteObjectURL generates a absoluted url
+// GenerateAbsoluteObjectURL generates an absolute url
 func (client *Client) GenerateAbsoluteObjectURL(bucketName, objectName string) *url.URL {
 	return client.buildRequestURL(bucketName, objectName, "", false)
 }

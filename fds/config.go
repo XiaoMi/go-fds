@@ -45,7 +45,7 @@ func NewClientConfiguration(endpoint string) (*ClientConfiguration, error) {
 	conf := defaultFDSClientConfiguration()
 	conf.Endpoint = endpoint
 
-	// parsing regionName name for configuration
+	// parsing regionName for configuration
 	var urlSuffix string
 	host := strings.Split(conf.Endpoint, ":")[0]
 	if strings.HasSuffix(host, URLNetSuffix) {
@@ -89,7 +89,7 @@ func defaultFDSClientConfiguration() *ClientConfiguration {
 	config.HTTPTimeout.ReadWriteTimeout = time.Second * 50 // 50s
 	config.HTTPTimeout.HeaderTimeout = time.Second * 50    // 50s
 	config.HTTPTimeout.LongTimeout = time.Second * 300     // 300s
-	config.HTTPTimeout.IdleConnTimeout = time.Second * 90  // 50s
+	config.HTTPTimeout.IdleConnTimeout = time.Second * 90  // 90s
 	config.HTTPTimeout.TLSHandshakeTimeout = time.Second * 50
 	config.HTTPTimeout.KeepAliveTimeout = time.Second * 30
 	config.MaxConnection = 20
